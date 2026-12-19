@@ -297,7 +297,9 @@ class Setup {
       x: Math.round(workArea.x + (workArea.width - width) / 2),
       y: workArea.y + workArea.height - 158 - 22,
       alwaysOnTop: true,
-      skipTaskbar: true,
+      // Keep the coach in the task switcher on Windows and Linux. On macOS
+      // it remains a panel, outside the Dock and the regular app switcher.
+      skipTaskbar: mac,
       ...(mac ? { type: "panel" } : {}),
     });
     const coach = this.coach;
