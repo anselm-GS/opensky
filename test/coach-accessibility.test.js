@@ -51,7 +51,9 @@ Module._load = function (name, ...rest) {
 const { Setup } = require("../app/setup-window");
 Module._load = load;
 
-test("the practice coach is in the task switcher without stealing focus from the bar", () => {
+test(
+  "the practice coach is in the task switcher without stealing focus from the bar",
+  () => {
   windows.length = 0;
   const setup = new Setup({ showBar() {} });
   setup.window = {
@@ -67,5 +69,6 @@ test("the practice coach is in the task switcher without stealing focus from the
   assert.equal(coach.options.skipTaskbar, process.platform === "darwin");
   coach.emit("ready-to-show");
   assert.equal(coach.inactive, 1);
-  assert.equal(coach.shown || 0, 0);
-});
+    assert.equal(coach.shown || 0, 0);
+  },
+);
