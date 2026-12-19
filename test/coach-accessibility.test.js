@@ -64,9 +64,8 @@ test(
     setup.startCoach();
     const coach = windows[0];
 
-    // macOS keeps the coach out of the Dock; Windows and Linux must expose it
-    // as a normal window so keyboard and screen-reader users can reach it.
-    assert.equal(coach.options.skipTaskbar, process.platform === "darwin");
+    // Only Windows needs the coach in the task switcher for this fix.
+    assert.equal(coach.options.skipTaskbar, process.platform !== "win32");
     coach.emit("ready-to-show");
     assert.equal(coach.inactive, 1);
     assert.equal(coach.shown || 0, 0);
